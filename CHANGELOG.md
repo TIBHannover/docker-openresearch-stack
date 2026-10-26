@@ -6,6 +6,13 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Changed
+
+- deps(DisplayTitle): bump from 4.2.0 to 4.2.2
+  - fix: refresh link text on pages linking via a redirect and on category pages when a display title changes (a613e0f)
+  - fix: stop purging links on every edit of a page whose display title equals its page name (157b1a1)
+  - fix: stop purging all linking pages on every edit of a page that has no display title (f091eaf)
+
 ## [1.39.17-006] - 2026-10-22
 
 ### Changed
