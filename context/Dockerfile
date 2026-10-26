@@ -160,8 +160,8 @@ RUN \
     get-github-extension.sh DateDiff a059492b1616c312326a64e47e1766837561d77e && \
     #
     #
-    ### DisplayTitle (2026-05-21)
-    get-github-extension.sh DisplayTitle 4.2.0 gesinn-it-pub/mediawiki-extensions-DisplayTitle && \
+    ### DisplayTitle (2026-10-25)
+    get-github-extension.sh DisplayTitle 4.2.2 gesinn-it-pub/mediawiki-extensions-DisplayTitle && \
     #
     #
     ### Echo (REL1_39 2024-05-13)
