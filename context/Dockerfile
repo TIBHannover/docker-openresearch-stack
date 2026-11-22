@@ -2,8 +2,7 @@
 # docker-openresearch-stack          #
 ######################################
 
-ARG MEDIAWIKI_VERSION=1.39.17
-ARG BASE_IMAGE_TAG=${MEDIAWIKI_VERSION}-php8.2-20261021T1930
+ARG BASE_IMAGE_TAG=1.39.17-php8.2-20261021T1930
 ARG OPENRESEARCH_STACK_VERSION=1.39.17-006
 
 FROM gesinn/mediawiki:${BASE_IMAGE_TAG}
