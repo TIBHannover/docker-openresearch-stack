@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Added
+
+- feat(apache): evaluate `X-Forwarded-For` from trusted reverse proxies
+  - Set `TRUSTED_PROXIES` (comma-separated IPs or CIDRs) to make the real client address visible to Apache and MediaWiki, e.g. for per-client login throttling behind a proxy. Without it, behaviour is unchanged.
+
 ### Changed
 
 - deps(DisplayTitle): bump from 4.2.0 to 4.2.2
