@@ -13,6 +13,7 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ### Changed
 
+- ci(github): update the GitHub Actions of the workflows (checkout v7, docker/login v4, metadata v6, build-push v7)
 - deps(DisplayTitle): bump from 4.2.0 to 4.2.2
   - fix: refresh link text on pages linking via a redirect and on category pages when a display title changes (a613e0f)
   - fix: stop purging links on every edit of a page whose display title equals its page name (157b1a1)
