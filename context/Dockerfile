@@ -7,6 +7,12 @@ ARG OPENRESEARCH_STACK_VERSION=1.39.17-006
 
 FROM gesinn/mediawiki:${BASE_IMAGE_TAG}
 
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+### No Composer cache in the image: www-data has no writable home directory
+### and a cache would only bloat the image (avoids "Cannot create cache directory")
+ENV COMPOSER_CACHE_DIR=/dev/null
+
 # start from scratch
 #RUN rm -rf LocalSettings.php /var/www/data
 
@@ -36,7 +42,7 @@ RUN \
 	# 7) caching
 	# 8) LDAP
 	apt-get update && \
-	apt-get install -y ghostscript gnupg imagemagick libpng-dev libzip-dev poppler-utils wget zip zlib1g-dev libldap2-dev && \
+	apt-get install -y --no-install-recommends ghostscript gnupg imagemagick libpng-dev libzip-dev poppler-utils wget zip zlib1g-dev libldap2-dev && \
 	rm -rf /var/lib/apt/lists/* && \
 	#
 	#
@@ -54,11 +60,10 @@ RUN \
 	chmod 755 /var/www/html && \
 	#
 	### Add build tools and patches folder
-	curl -LJ https://github.com/gesinn-it-pub/docker-mediawiki-tools/archive/refs/tags/5.3.0.tar.gz | tar xzC / --strip-components 1
+	curl -LJ https://github.com/gesinn-it-pub/docker-mediawiki-tools/archive/refs/tags/5.3.3.tar.gz | tar xzC / --strip-components 1
 
 # override by custom tools
 COPY tools /tools
-COPY build-tools /build-tools
 RUN chmod +x /build-tools/* /tools/*
 ENV PATH="/tools:/build-tools:${PATH}"
 
@@ -92,7 +97,7 @@ RUN mkdir -p /etc/apt/keyrings && \
 	wget -O - https://packages.adoptium.net/artifactory/api/gpg/key/public | tee /etc/apt/keyrings/adoptium.asc && \
 	echo "deb [signed-by=/etc/apt/keyrings/adoptium.asc] https://packages.adoptium.net/artifactory/deb $(awk -F= '/^VERSION_CODENAME/{print$2}' /etc/os-release) main" | tee /etc/apt/sources.list.d/adoptium.list && \
 	apt-get update && \
-	apt-get install -y temurin-11-jre && \
+	apt-get install -y --no-install-recommends temurin-11-jre && \
 	rm -rf /var/lib/apt/lists/*
 
 

@@ -15,7 +15,10 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 - feat(outdated): add `make outdated` to list pinned dependencies that can be updated on this MediaWiki line
   - Reads `context/Dockerfile` and `docker-compose.yml` directly, shows the newest version (or full commit) that declares support for the MediaWiki of this image and leaves out entries without a fitting newer version; `OUTDATED_ARGS="--upstream"` shows the newest upstream version instead
+- deps(docker-mediawiki-tools): bump from 5.3.0 to 5.3.3
 - deps(elasticsearch): use the `mediawiki-elasticsearch` image 7.10.2-003 (multi-platform, without Wikipedia-specific plugins) instead of the CirrusSearch image 7.10.2-12
+- build(docker): use `composer-update.sh` of docker-mediawiki-tools (one `composer update --prefer-dist` without cache) instead of the outdated local copy, which ran `composer update --prefer-source` twice
+- build(docker): disable the Composer cache in the image, fail `RUN` pipelines on errors (`pipefail`) and install apt packages without recommended extras
 - build(make): pin the hadolint and shellcheck images used by `make lint`
 - ci(github): update the GitHub Actions of the workflows (checkout v7, docker/login v4, metadata v6, build-push v7)
 - deps(DisplayTitle): bump from 4.2.0 to 4.2.2
