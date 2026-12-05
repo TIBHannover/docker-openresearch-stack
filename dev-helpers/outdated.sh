@@ -15,6 +15,9 @@
 # (the Makefile target sets it).
 # Exit codes: 0 = done, 2 = at least one lookup failed (see the ERROR rows).
 #
+# A pinned hash that is not on that branch (taken from another branch, e.g. master) is marked
+# "pin not on branch, N only in the pin": "+N commits" then counts across two lines of history.
+#
 # "Latest" is the highest tag of the same notation (or the commits a pinned
 # hash is behind its branch) that declares support for the MediaWiki of this
 # image (requires.MediaWiki in extension.json / skin.json at that tag or
@@ -334,7 +337,7 @@ compat_hash() {
 
 # ---- lookups: print "latest<TAB>kind[<TAB>compat]" or "ERROR: ..." ----
 lookup_github() { # current repo
-	local cur=$1 repo=$2 tags latest branch cmp head
+	local cur=$1 repo=$2 tags latest branch cmp head label
 	if [[ $cur =~ ^[0-9a-f]{40}$ ]]; then
 		if [[ $repo == wikimedia/* ]] && gh api "repos/$repo/branches/$WMF_BRANCH" > /dev/null 2>&1; then
 			branch=$WMF_BRANCH
@@ -343,17 +346,21 @@ lookup_github() { # current repo
 		fi
 		cmp=$(gh api "repos/$repo/compare/$cur...$branch" --jq '[.status, .ahead_by, .behind_by] | @tsv' 2>&1) \
 			|| { echo "ERROR: compare $repo: ${cmp//$'\n'/ }"; return; }
-		IFS=$'\t' read -r status ahead _ <<< "$cmp"
-		if [ "$status" = identical ] || [ "$ahead" = 0 ]; then
+		IFS=$'\t' read -r status ahead behind <<< "$cmp"
+		if [ "$status" = identical ] || { [ "$ahead" = 0 ] && [ "${behind:-0}" = 0 ]; }; then
 			printf '%s\t%s\n' "-" current
 		else
+			# The pin is not an ancestor of the branch (status diverged or behind): it was taken from another branch,
+			# so "+N commits" counts across two lines of history. Say so, and name the commits only the pin has.
+			label=$branch
+			[ "${behind:-0}" -gt 0 ] && label="$branch; pin not on branch, $behind only in the pin"
 			# Latest is the full commit of the branch head, ready to paste into the Dockerfile
 			head=$(gh api -H 'Accept: application/vnd.github.sha' "repos/$repo/commits/$branch" 2>&1) \
 				|| { echo "ERROR: head of $repo $branch: ${head//$'\n'/ }"; return; }
 			if [ "$COMPAT" -eq 1 ]; then
-				printf '%s\t+%s commits (%s)\t%s\n' "$head" "$ahead" "$branch" "$(compat_hash "$repo" "$branch")"
+				printf '%s\t+%s commits (%s)\t%s\n' "$head" "$ahead" "$label" "$(compat_hash "$repo" "$branch")"
 			else
-				printf '%s\t+%s commits (%s)\n' "$head" "$ahead" "$branch"
+				printf '%s\t+%s commits (%s)\n' "$head" "$ahead" "$label"
 			fi
 		fi
 		return
