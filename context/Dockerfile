@@ -247,8 +247,8 @@ RUN \
     ### ParserFunctions enabled as shipped with MediaWiki)
     #
     #
-	### PageForms (2026-10-20)
-	get-github-extension.sh PageForms 2.4.0 gesinn-it/mediawiki-extensions-PageForms && \
+	### PageForms (2026-11-08)
+	get-github-extension.sh PageForms 2.5.1 gesinn-it/mediawiki-extensions-PageForms && \
     #
     #
     ### TextExtracts (enabled as shipped with MediaWiki)
