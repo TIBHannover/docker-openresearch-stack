@@ -74,11 +74,13 @@ COPY patches /patches
 ### and Apache hardening (deny by default, see apache/zz-hardening.conf).
 ### mod_remoteip is loaded but inactive until TRUSTED_PROXIES is set at runtime
 ### (see tools/configure-trusted-proxies.sh).
+### The access log carries the duration of the request (%D, microseconds), see apache/zz-access-log.conf.
 COPY php-settings /usr/local/etc/php/conf.d
 COPY apache/zz-hardening.conf /etc/apache2/conf-available/zz-hardening.conf
+COPY apache/zz-access-log.conf /etc/apache2/conf-available/zz-access-log.conf
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/conf.d/10-php.ini" && \
 	chmod 644 /usr/local/etc/php/conf.d/* && \
-	a2enconf zz-hardening && \
+	a2enconf zz-hardening zz-access-log && \
 	a2enmod remoteip
 
 ### We need to change owner here to allow sync with work volume and vagrant user (being member of www-data group)
