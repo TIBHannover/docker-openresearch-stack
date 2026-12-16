@@ -6,6 +6,8 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+## [1.39.17-008] - 2026-12-16
+
 ### Changed
 
 - deps(elasticsearch): bump the `mediawiki-elasticsearch` image from 7.10.2-005 to 7.10.2-006
