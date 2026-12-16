@@ -21,6 +21,15 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ### Changed
 
+- deps(IDProvider): bump from 2.0.3 to 3.0.2
+  - Schema migration by `update.php`: `idprovider_increments.prefix` becomes `varbinary(255) NOT NULL` with a unique index (duplicate prefix rows are merged first); the increment counter is now atomic, which closes a race that could hand out an ID twice. Going back to 2.0.3 needs a database backup
+- deps(SemanticDependencyUpdater): bump from 4.2.0 to 4.3.3
+- deps(PageForms): bump from 2.4.0 to 2.5.1
+- deps(EditAccount): bump from 3.1.1 to 3.1.2
+- deps(chameleon-skin): bump from 5.0.1 to 5.0.3
+- deps(docker-mediawiki-tools): bump from 5.3.3 to 5.5.0
+  - Adds the long-running job runner and the wake-up include; nothing changes for a wiki until its Ofelia label uses the runner
+- deps(backstop): bump the backstopjs image from 6.0.4 to 6.2.2
 - chore(compose): pin `memcached` to 1.6 and `mysql` to 8.4 instead of floating tags
 - build(make): update the shellcheck image to v0.12.0 and let Renovate track it
 - feat(outdated): add `make outdated` to list pinned dependencies that can be updated on this MediaWiki line
