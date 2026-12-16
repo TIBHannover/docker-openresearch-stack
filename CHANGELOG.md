@@ -6,6 +6,10 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Fixed
+
+- fix(outdated): keep `mysql` on its release line in `make outdated` instead of offering the unrelated 9.x and 26.x tags
+
 ## [1.39.17-007] - 2026-12-16
 
 ### Added
