@@ -8,6 +8,8 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ### Changed
 
+- deps(elasticsearch): bump the `mediawiki-elasticsearch` image from 7.10.2-005 to 7.10.2-006
+  - Indices that cannot be opened after the switch from the Wikimedia CirrusSearch image (its analysis config references the missing `extra` plugin) are deleted by the image itself, so the cluster turns green without manual steps; opt out with `HEAL_INDICES=false`. The deleted indices are rebuilt by the wiki (docker-mediawiki-tools 5.6.0 refills missing indices on start)
 - deps(docker-mediawiki-tools): bump from 5.5.0 to 5.6.0
   - Every start ensures the CirrusSearch indices: missing indices are created, and indices that are new or were not filled completely are refilled; the marker `/data/.cirrus-indexed` records the last complete fill. The first start after the update can take longer on a wiki with many pages
 
