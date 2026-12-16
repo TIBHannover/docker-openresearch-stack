@@ -115,7 +115,7 @@ USER www-data
 
 RUN \
     ### Chameleon
-    composer-require.sh mediawiki/chameleon-skin 5.0.1 && \
+    composer-require.sh mediawiki/chameleon-skin 5.0.3 && \
     #
     #
     ### AdminLinks
