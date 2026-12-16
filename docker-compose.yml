@@ -35,17 +35,15 @@ services:
     command: daemon --docker
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      - ./ofelia/config.ini:/config.ini
-      - ./ofelia/reports:/reports
 
   memcached:
-    image: memcached:latest
+    image: memcached:1.6
 
   elasticsearch:
     ## We use our own images based on the official images but without Wikipedia specific plugins and additionally with multi platform support
     ## https://gitlab.wikimedia.org/repos/search-platform/cirrussearch-elasticsearch-image
     ## https://docker-registry.wikimedia.org/repos/search-platform/cirrussearch-elasticsearch-image/tags/
-    image: ghcr.io/gesinn-it/mediawiki-elasticsearch:7.10.2-003
+    image: ghcr.io/gesinn-it/mediawiki-elasticsearch:7.10.2-005
     volumes:
       - elasticsearch-data:/usr/share/elasticsearch/data
     environment:
@@ -53,8 +51,8 @@ services:
       - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
 
   mysql:
-    image: mysql:8
-    command: --innodb_buffer_pool_size=1024M --innodb_log_file_size=256M
+    image: mysql:8.4
+    command: --innodb_buffer_pool_size=1024M
     volumes:
       - mysql-data:/var/lib/mysql
     environment:
@@ -62,7 +60,7 @@ services:
 
   wait-for-wiki:
     image: mintel/docker-wait-for-it
-    entrypoint: ['/opt/wait-for-it.sh', 'wiki:80', '-t', '120']
+    entrypoint: ['/opt/wait-for-it.sh', 'wiki:80', '-t', '${WAIT_FOR_WIKI_TIMEOUT:-900}']
     profiles:
       - no-up
 
