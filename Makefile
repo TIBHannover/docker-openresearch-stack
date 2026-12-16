@@ -20,7 +20,8 @@ wiki-exec = $(compose-exec) wiki
 
 # Pinned so that new linter rules arrive as a reviewable update, not by surprise.
 HADOLINT_IMAGE := hadolint/hadolint:v2.15.1
-SHELLCHECK_IMAGE := koalaman/shellcheck-alpine:v0.11.0
+# renovate: datasource=docker depName=koalaman/shellcheck-alpine
+SHELLCHECK_IMAGE := koalaman/shellcheck-alpine:v0.12.0
 
 .PHONY: lint
 lint: lint-dockerfile lint-sh lint-compose
