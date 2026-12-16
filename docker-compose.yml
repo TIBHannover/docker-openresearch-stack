@@ -65,7 +65,7 @@ services:
       - no-up
 
   backstop:
-    image: backstopjs/backstopjs:6.0.4
+    image: backstopjs/backstopjs:6.2.2
     volumes:
       - ./backstop:/src
     profiles:
