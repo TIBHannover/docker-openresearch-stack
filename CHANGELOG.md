@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Changed
+
+- deps(docker-mediawiki-tools): bump from 5.5.0 to 5.6.0
+  - Every start ensures the CirrusSearch indices: missing indices are created, and indices that are new or were not filled completely are refilled; the marker `/data/.cirrus-indexed` records the last complete fill. The first start after the update can take longer on a wiki with many pages
+
 ### Fixed
 
 - fix(outdated): keep `mysql` on its release line in `make outdated` instead of offering the unrelated 9.x and 26.x tags
