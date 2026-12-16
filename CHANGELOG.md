@@ -6,6 +6,8 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+## [1.39.17-007] - 2026-12-16
+
 ### Added
 
 - feat(apache): add the duration of the request (`%D`, microseconds) as the last field of the access log
@@ -24,9 +26,22 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 - deps(IDProvider): bump from 2.0.3 to 3.0.2
   - Schema migration by `update.php`: `idprovider_increments.prefix` becomes `varbinary(255) NOT NULL` with a unique index (duplicate prefix rows are merged first); the increment counter is now atomic, which closes a race that could hand out an ID twice. Going back to 2.0.3 needs a database backup
 - deps(SemanticDependencyUpdater): bump from 4.2.0 to 4.3.3
+  - "Update Self" works reliably again and the page reloads once the update cycle is done (status polling instead of a fixed timer); pages with many remote dependents finish their own cycle sooner
+  - fix: no endless reload loop after saving a page that ApprovedRevs shows at an older revision
+  - fix: display titles are refreshed after SDU updated a page, so PageForms autocompletion and DisplayTitle no longer show stale titles
+  - fix: pages created by the same save as their trigger are updated instead of keeping stale values
+  - fix: several errors on MediaWiki 1.39 (type hints, default `$wgSDUIgnoredProperties` without SESP, SMW < 7.0)
 - deps(PageForms): bump from 2.4.0 to 2.5.1
+  - fix: links in the `values` of a field give the page name as option, also in `combobox` and `tokens` autocompletion
+  - fix: modules asked for by a form definition (e.g. the slideshow of a `<gallery>`) are loaded again after a preview or a failed save
+  - fix: embedded query forms (`{{Special:RunQuery/Form}}`) run when the page was opened without a page title, e.g. from the page history
+  - fix: uploading a file for a `combobox` with `uploadable` inside a multiple-instance template fills the field of the right instance
+  - The `rating` input uses its own implementation instead of the unmaintained rateYo library and looks and behaves as before; jsTree 3.3.17 and Sortable 1.15.7 are bundled
+  - Deprecated `PFUtils`, `FormUtils`, `ValuesUtils` forwards and the global `PF*` class names now report themselves in the deprecation log
 - deps(EditAccount): bump from 3.1.1 to 3.1.2
+  - Development dependencies updated for security alerts; no change to the extension itself
 - deps(chameleon-skin): bump from 5.0.1 to 5.0.3
+  - Fixed the position of table captions, improved viewport tag handling, updated translations, added the Wikibase links to the language menu
 - deps(docker-mediawiki-tools): bump from 5.3.3 to 5.5.0
   - Adds the long-running job runner and the wake-up include; nothing changes for a wiki until its Ofelia label uses the runner
 - deps(backstop): bump the backstopjs image from 6.0.4 to 6.2.2
