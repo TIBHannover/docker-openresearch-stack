@@ -8,15 +8,25 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ### Added
 
+- feat(apache): add the duration of the request (`%D`, microseconds) as the last field of the access log
+- ci(release): run the CI before the release image is built and pushed
 - feat(apache): evaluate `X-Forwarded-For` from trusted reverse proxies
   - Set `TRUSTED_PROXIES` (comma-separated IPs or CIDRs) to make the real client address visible to Apache and MediaWiki, e.g. for per-client login throttling behind a proxy. Without it, behaviour is unchanged.
 
+### Fixed
+
+- fix(compose): replace the deprecated `--innodb_log_file_size` of MySQL, which had no effect, by the server default
+- fix(compose): do not bind `ofelia/config.ini` and `ofelia/reports`; Ofelia reads its jobs from labels and Docker created both paths as root in the checkout
+- fix(compose): wait up to 900 s for the wiki (`WAIT_FOR_WIKI_TIMEOUT`) instead of 120 s, the start with a database migration takes longer
+
 ### Changed
 
+- chore(compose): pin `memcached` to 1.6 and `mysql` to 8.4 instead of floating tags
+- build(make): update the shellcheck image to v0.12.0 and let Renovate track it
 - feat(outdated): add `make outdated` to list pinned dependencies that can be updated on this MediaWiki line
   - Reads `context/Dockerfile` and `docker-compose.yml` directly, shows the newest version (or full commit) that declares support for the MediaWiki of this image and leaves out entries without a fitting newer version; `OUTDATED_ARGS="--upstream"` shows the newest upstream version instead
 - deps(docker-mediawiki-tools): bump from 5.3.0 to 5.3.3
-- deps(elasticsearch): use the `mediawiki-elasticsearch` image 7.10.2-003 (multi-platform, without Wikipedia-specific plugins) instead of the CirrusSearch image 7.10.2-12
+- deps(elasticsearch): use the `mediawiki-elasticsearch` image 7.10.2-005 (multi-platform, without Wikipedia-specific plugins) instead of the CirrusSearch image 7.10.2-12
 - build(docker): use `composer-update.sh` of docker-mediawiki-tools (one `composer update --prefer-dist` without cache) instead of the outdated local copy, which ran `composer update --prefer-source` twice
 - build(docker): disable the Composer cache in the image, fail `RUN` pipelines on errors (`pipefail`) and install apt packages without recommended extras
 - build(make): pin the hadolint and shellcheck images used by `make lint`
